@@ -22,6 +22,7 @@ function redirectTo(request: NextRequest, pathname: string) {
 // Runs before every page request: refreshes the login session (Supabase
 // tokens expire) and sends visitors to the right place.
 export async function updateSession(request: NextRequest) {
+  if (request.nextUrl.pathname === "/") return NextResponse.next();
   const { url, key } = getSupabaseEnv();
   let response = NextResponse.next({ request });
 

@@ -29,6 +29,7 @@ export default async function WardrobePage({ searchParams }: WardrobePageProps) 
           <p className="mt-1 text-sm text-muted">{plural(t.wardrobe.itemCount, items.length, locale)}</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Link href="/" className={buttonClasses("secondary")}>{t.studio.studioLink}</Link>
           <Link href="/stats" className={buttonClasses("ghost")}>
             {t.wear.statsLink}
           </Link>

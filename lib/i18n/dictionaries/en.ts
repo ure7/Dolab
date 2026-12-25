@@ -3,6 +3,31 @@ import type { PluralForms } from "../plural";
 // English text. Every key here must also exist in ar.ts (TypeScript enforces it).
 // Use {name} placeholders for values filled in at runtime — see lib/i18n/format.ts.
 export const en = {
+  studio: {
+    "studioLink": "Quick looks",
+    "title": "Would I wear it?",
+    "intro": "Tap a piece. Choose a colour or add a screenshot to see three ways to wear it.",
+    "inner_top": "Top",
+    "bottoms": "Bottoms",
+    "shoes": "Shoes",
+    "photo": "Photo",
+    "loading": "Preparing…",
+    "upload": "+ Choose a photo or paste a screenshot",
+    "keep": "Keep",
+    "remix": "Try 3 looks",
+    "more": "3 more looks",
+    "pick": "Pick a combination to edit",
+    "save": "Save on this device",
+    "saved": "Saved on this device ✓",
+    "local": "Saved looks and photos stay in this browser, visible to anyone using it. They don’t sync to your account.",
+    "storage": "Couldn’t access saved looks. Check browser storage or reload.",
+    "photoError": "Try a smaller JPG or PNG under 20 MB.",
+    "reuse": "Reuse a piece",
+    "looks": "My saved looks",
+    "open": "Open look",
+    "remove": "Remove look",
+    "confirm": "Remove this saved look from this browser?"
+  },
   nav: {
     wardrobe: "Wardrobe",
     fittingRoom: "Fitting room",

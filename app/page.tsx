@@ -1,8 +1,21 @@
-import { redirect } from "next/navigation";
-import { appConfig } from "@/config/dolab.config";
+import Link from "next/link";
+import { Logo } from "@/components/Logo";
+import { LanguageToggle } from "@/components/layout/LanguageToggle";
+import { Studio } from "@/features/fitting-room/Studio";
+import { getT } from "@/lib/i18n/server";
 
-// "/" has no content of its own. proxy.ts already sends logged-out visitors
-// to /login, so anyone who reaches this point is logged in.
-export default function HomePage() {
-  redirect(appConfig.homePath);
+export default async function HomePage() {
+  const t = await getT();
+  return (
+    <main className="mx-auto w-full max-w-6xl px-4 pb-14 sm:px-8">
+      <header className="mb-5 flex flex-wrap items-center justify-between gap-2 py-4 sm:mb-10">
+        <Logo href="/" />
+        <div className="flex items-center gap-3">
+          <LanguageToggle />
+          <Link href="/wardrobe" prefetch={false} className="text-sm text-accent">{t.nav.wardrobe}</Link>
+        </div>
+      </header>
+      <Studio />
+    </main>
+  );
 }

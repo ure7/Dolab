@@ -150,3 +150,24 @@ before upload to stay well within it); Vercel's Hobby plan is free for personal 
 **Later — documented plans only:**
 - Browser extension: "Add to Dolab" from any shop website
 - AI outfit and shopping recommendations (free tier, e.g. Gemini), behind `suggestOutfits()`
+
+## Quick looks at /
+
+The web and installed app open on a guest outfit board. Choose a top, bottoms
+or shoes, then keep that piece while comparing three illustrated outfit ideas.
+The six preset combinations are examples, not fit predictions or recommendations
+based on a connected wardrobe. Selecting a swatch replaces the selected photo.
+Paste or choose one picture at a time. Images are resized in the browser.
+
+Only explicitly saved looks go into localStorage. Anyone using that browser
+profile can see them. Removing a look does not remove a piece used in another
+saved look. Clearing site data removes local looks. The separate Wardrobe link
+opens the existing Supabase account experience. No schema changes are required.
+
+### Guest regression check
+
+Run npm ci, npm run lint, npm run build and npm start -- -p 3311 with the
+Supabase environment configured (a local placeholder URL and dummy publishable
+key suffice for this signed-out test). Install Python Playwright and its
+Chromium browser, then run python tests/studio.py. Set CHROMIUM_PATH to select
+a system browser. The test uses temporary browser profiles and makes no account.

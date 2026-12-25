@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Dolab | دولاب",
     short_name: "Dolab",
     description: "Your wardrobe, outfits and shopping list in one place.",
-    start_url: "/wardrobe",
+    start_url: "/",
     scope: "/",
     display: "standalone",
     background_color: theme.background,
