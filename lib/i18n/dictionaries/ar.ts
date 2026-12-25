@@ -3,6 +3,12 @@ import type { Dictionary } from "../index";
 // Arabic text. The `Dictionary` type makes TypeScript complain if a key from en.ts is missing.
 export const ar: Dictionary = {
   studio: {
+    preview: "معاينة الألوان ثلاثية الأبعاد",
+    close: "إغلاق",
+    turn: "تدوير",
+    unavailable: "المعاينة ثلاثية الأبعاد غير متاحة. يمكنك استخدام لوحة الإطلالة.",
+    limit: "أشكال تقريبية لمقارنة الألوان فقط. لا تتنبأ بالمقاس أو ملاءمة القطعة أو انسياب القماش.",
+    flatOnly: "تُعرض الصور على اللوحة. اختر لونًا لكل قطعة لتفعيل المعاينة ثلاثية الأبعاد.",
     "studioLink": "إطلالات سريعة",
     "title": "هل تناسبني؟",
     "intro": "اختر قطعة وغيّر لونها أو أضف لقطة شاشة لتجربتها بثلاث تنسيقات.",

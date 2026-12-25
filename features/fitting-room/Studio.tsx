@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { clothingColours, type ColourId } from "@/config/dolab.config";
-import { isColourId } from "@/lib/helpers/config-guards";
+import { DisplayDialog } from "./DisplayDialog";
+import { getColourHex, isColourId } from "@/lib/helpers/config-guards";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { FlatGarment } from "@/features/fitting-room/FlatGarment";
 import { resizeImage } from "@/features/wardrobe/photo/resizeImage";
@@ -40,6 +41,8 @@ function PieceView({ slot, piece }: { slot: Slot; piece: Piece }) {
 export function Studio() {
   const { t } = useI18n();
   const copy = t.studio;
+  const [preview, setPreview] = useState(false);
+  const illustrated = (item: Look) => slots.every(slot => !item[slot].image);
   const [look, setLook] = useState(() => preset(0));
   const [selected, select] = useState<Slot>("inner_top");
   const [index, setIndex] = useState<number | null>(null);
@@ -87,7 +90,7 @@ export function Studio() {
   }
 
   async function importPhoto(file: File) {
-    if (busy) return;
+    if (busy || preview) return;
     setBusy(true);
     try {
       if (!file.type.startsWith("image/") || file.size > 20 * 1024 * 1024) throw new Error();
@@ -143,7 +146,15 @@ export function Studio() {
           ))}
         </div>
         <div className="grid min-w-0 gap-4">
-          <h2 className="font-semibold">{copy[selected]} · {piece.image ? copy.photo : t.colours[piece.colour]}</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-semibold">{copy[selected]} · {piece.image ? copy.photo : t.colours[piece.colour]}</h2>
+            {illustrated(look) ?
+              <button className="rounded-xl bg-raised px-3 py-2 text-sm text-accent" onClick={() => setPreview(true)}>{copy.preview}</button>
+              : <span className="text-xs text-muted">{copy.flatOnly}</span>}
+          </div>
+          {preview && <DisplayDialog top={getColourHex(look.inner_top.colour)}
+            pants={getColourHex(look.bottoms.colour)} shoes={getColourHex(look.shoes.colour)}
+            close={() => setPreview(false)} />}
           <div className="grid grid-cols-9 gap-y-1">
             {clothingColours.map(({ id, hex }) => (
               <button key={id} aria-label={t.colours[id]} title={t.colours[id]}

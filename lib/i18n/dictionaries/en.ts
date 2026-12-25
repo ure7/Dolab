@@ -4,6 +4,12 @@ import type { PluralForms } from "../plural";
 // Use {name} placeholders for values filled in at runtime — see lib/i18n/format.ts.
 export const en = {
   studio: {
+    preview: "3D colour preview",
+    close: "Close",
+    turn: "Rotate",
+    unavailable: "3D unavailable. You can still use the outfit board.",
+    limit: "Generic shapes for comparing colours only. This does not predict size, fit or fabric drape.",
+    flatOnly: "Photos use the flat board. Choose colours for all pieces to see 3D.",
     "studioLink": "Quick looks",
     "title": "Would I wear it?",
     "intro": "Tap a piece. Choose a colour or add a screenshot to see three ways to wear it.",
